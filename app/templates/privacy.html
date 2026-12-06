@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ t('privacy') }} · {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<article class="legal-document">
+    <span class="section-kicker">A promise about your information</span>
+    <h1>{{ t('privacy_title') }}</h1>
+
+    <p class="legal-lead">
+        Your household's health and daily life are personal.
+        We aim to collect only what is needed to prepare useful
+        air-quality guidance.
+    </p>
+
+    <section>
+        <h2>What information is used?</h2>
+        <p>
+            Your selected city, optional AQI reading, household
+            preferences and everyday environmental conditions
+            help us prepare recommendations.
+        </p>
+    </section>
+
+    <section>
+        <h2>Optional household notes</h2>
+        <p>
+            Notes are used as temporary input when generating a plan.
+            They are not saved as part of your plan record. Avoid
+            including your name, contact information, exact address
+            or other identifying details.
+        </p>
+    </section>
+
+    <section>
+        <h2>AI processing</h2>
+        <p>
+            When Gemini is configured, a limited set of household
+            preferences and environmental details may be sent to
+            generate recommendations. Your email, name, account ID
+            and street address are not included in that prompt.
+        </p>
+    </section>
+
+    <section>
+        <h2>Administrator access</h2>
+        <p>
+            Administrators can access aggregate service statistics,
+            account status and security audit events. They should not
+            have access to private household notes or health flags.
+        </p>
+    </section>
+
+    <section>
+        <h2>Medical limitations</h2>
+        <p>
+            Recommendations are general educational information.
+            They do not replace professional medical advice,
+            diagnosis or treatment.
+        </p>
+        <p>
+            Severe breathing difficulty, chest pain, fainting or
+            blue lips require urgent medical attention. Call 112
+            or visit the nearest hospital.
+        </p>
+    </section>
+
+    <section>
+        <h2>Your choices</h2>
+        <p>
+            You can stop using the service and request deletion
+            of your account through the account deletion feature.
+        </p>
+    </section>
+
+    <p class="legal-closing">{{ t('privacy_text') }}</p>
+</article>
+{% endblock %}

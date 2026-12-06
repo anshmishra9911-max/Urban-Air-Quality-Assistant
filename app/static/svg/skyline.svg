@@ -1,0 +1,162 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1000 430"
+     role="img"
+     aria-labelledby="sky-title sky-description">
+
+    <title id="sky-title">Indian riverfront city skyline</title>
+    <desc id="sky-description">
+        A hand-drawn cityscape with a temple, homes, a bridge,
+        riverfront steps and the rising sun.
+    </desc>
+
+    <defs>
+        <linearGradient id="sky-haze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D6DEDA" stop-opacity=".1"/>
+            <stop offset="100%" stop-color="#AEBFBA" stop-opacity=".55"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Distant sun -->
+    <circle cx="745" cy="110" r="58"
+            fill="#D6A16A" opacity=".62"/>
+
+    <path d="M665 110 Q745 85 825 110"
+          fill="none" stroke="#B88A61"
+          stroke-width="2" opacity=".55"/>
+
+    <!-- Distant haze -->
+    <path d="M0 195 Q170 160 330 188 T650 180 T1000 193"
+          fill="none" stroke="#9EADA8"
+          stroke-width="3" opacity=".5"/>
+
+    <path d="M0 220 Q170 185 330 215 T650 202 T1000 218"
+          fill="none" stroke="#9EADA8"
+          stroke-width="2" opacity=".45"/>
+
+    <!-- Distant buildings -->
+    <g fill="#8F9E98" opacity=".45"
+       stroke="#526C68" stroke-width="2">
+
+        <path d="M20 285 V218 L48 198 L78 218 V285 Z"/>
+        <path d="M90 285 V240 H145 V285 Z"/>
+        <path d="M155 285 V205 H205 V285 Z"/>
+        <path d="M220 285 V225 H280 V285 Z"/>
+
+        <path d="M790 285 V215 H845 V285 Z"/>
+        <path d="M855 285 V195 L885 177 L915 195 V285 Z"/>
+        <path d="M925 285 V230 H975 V285 Z"/>
+    </g>
+
+    <!-- Main temple -->
+    <g fill="#C0A38B"
+       stroke="#6F655B"
+       stroke-width="3"
+       stroke-linejoin="round">
+
+        <path d="M380 286 V200 L405 170 L415 130 L425 92 L435 130 L445 170 L470 200 V286 Z"/>
+
+        <path d="M399 200 H451"/>
+        <path d="M407 179 H443"/>
+        <path d="M418 140 H432"/>
+
+        <path d="M425 92 V68"/>
+        <circle cx="425" cy="61" r="5" fill="#B5472B"/>
+
+        <path d="M408 286 V239 Q425 218 442 239 V286"/>
+    </g>
+
+    <!-- Riverfront homes -->
+    <g stroke="#596A66"
+       stroke-width="3"
+       stroke-linejoin="round">
+
+        <path d="M65 290 L120 244 L175 290 V350 H65 Z"
+              fill="#B99A7D"/>
+
+        <path d="M175 290 L225 255 L275 290 V350 H175 Z"
+              fill="#D0B79A"/>
+
+        <path d="M275 290 L330 255 L380 290 V350 H275 Z"
+              fill="#AF9C86"/>
+
+        <path d="M470 290 L520 250 L570 290 V350 H470 Z"
+              fill="#C5A789"/>
+
+        <path d="M570 290 L625 245 L680 290 V350 H570 Z"
+              fill="#B59C84"/>
+
+        <path d="M680 290 L735 255 L790 290 V350 H680 Z"
+              fill="#C8AD90"/>
+
+        <path d="M790 290 L840 252 L890 290 V350 H790 Z"
+              fill="#B49B84"/>
+    </g>
+
+    <!-- Windows -->
+    <g fill="#687F79" opacity=".9">
+        <rect x="87" y="294" width="13" height="19"/>
+        <rect x="135" y="294" width="13" height="19"/>
+        <rect x="198" y="298" width="13" height="18"/>
+        <rect x="243" y="298" width="13" height="18"/>
+        <rect x="305" y="297" width="13" height="18"/>
+        <rect x="349" y="297" width="13" height="18"/>
+        <rect x="498" y="299" width="13" height="18"/>
+        <rect x="545" y="299" width="13" height="18"/>
+        <rect x="597" y="294" width="13" height="19"/>
+        <rect x="645" y="294" width="13" height="19"/>
+        <rect x="710" y="300" width="13" height="18"/>
+        <rect x="760" y="300" width="13" height="18"/>
+        <rect x="818" y="299" width="13" height="18"/>
+        <rect x="862" y="299" width="13" height="18"/>
+    </g>
+
+    <!-- Bridge -->
+    <path d="M0 335 Q160 315 300 333 T600 333 T1000 329"
+          fill="none" stroke="#596C68" stroke-width="5"/>
+
+    <path d="M0 348 Q160 328 300 346 T600 346 T1000 342"
+          fill="none" stroke="#8B9A94" stroke-width="2"/>
+
+    <g stroke="#657771" stroke-width="3" fill="none">
+        <path d="M110 332 V300 M130 330 V300 M150 329 V300"/>
+        <path d="M110 300 Q130 282 150 300"/>
+        <path d="M815 331 V300 M835 330 V300 M855 329 V300"/>
+        <path d="M815 300 Q835 282 855 300"/>
+    </g>
+
+    <!-- Ghats -->
+    <path d="M0 350 L90 350 L90 365 L160 365 L160 380
+             L250 380 L250 394 L1000 394"
+          fill="none" stroke="#746C61"
+          stroke-width="4" stroke-linejoin="round"/>
+
+    <path d="M0 365 Q180 357 350 367 T700 365 T1000 368"
+          fill="none" stroke="#8D9C96" stroke-width="2"/>
+
+    <!-- River -->
+    <path d="M0 390 Q180 376 350 391 T700 390 T1000 389
+             V430 H0 Z"
+          fill="url(#sky-haze)" opacity=".9"/>
+
+    <g fill="none" stroke="#668D88"
+       stroke-width="2" opacity=".7">
+        <path d="M70 406 Q140 398 210 406 T350 406"/>
+        <path d="M430 414 Q510 405 590 414 T750 414"/>
+        <path d="M790 403 Q860 395 930 403"/>
+    </g>
+
+    <!-- Hand-drawn foreground -->
+    <path d="M0 398 Q180 388 350 400 T700 399 T1000 396"
+          fill="none" stroke="#526B65"
+          stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Small birds -->
+    <g fill="none" stroke="#64766F"
+       stroke-width="2.5" stroke-linecap="round">
+        <path d="M185 116 Q196 104 207 116 Q218 104 229 116"/>
+        <path d="M270 150 Q279 141 288 150 Q297 141 306 150"/>
+        <path d="M590 94 Q600 84 610 94 Q620 84 630 94"/>
+    </g>
+</svg>
+ 

@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block title %}Administrator login{% endblock %}
+
+{% block content %}
+<section class="auth-simple">
+    <div class="auth-panel">
+        <span class="section-kicker">Restricted access</span>
+        <h1>Administrator sign in</h1>
+        <p class="muted">This area is for authorized administrators only.</p>
+
+        <form method="POST" action="{{ url_for('auth.admin_login') }}" class="form-stack">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="email">{{ t('email') }}</label>
+            <input id="email" name="email" type="email"
+                   autocomplete="username" required maxlength="254">
+
+            <label for="password">{{ t('password') }}</label>
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" required>
+
+            <label for="totp_code">Authenticator code</label>
+            <input id="totp_code" name="totp_code"
+                   type="text" inputmode="numeric"
+                   pattern="[0-9]{6}" minlength="6" maxlength="6"
+                   autocomplete="one-time-code" required>
+
+            <button class="button button-primary button-wide" type="submit">
+                Sign in securely
+            </button>
+        </form>
+
+        <p class="auth-bottom">
+            <a href="{{ url_for('auth.login') }}">Return to user login</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

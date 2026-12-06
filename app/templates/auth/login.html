@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ t('login') }} · {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-art">
+        <div class="auth-art-copy">
+            <span class="small-note">A field notebook for your family</span>
+            <h1>The air outside changes. Your care can change with it.</h1>
+            <p>Simple, practical steps to make everyday life a little safer during polluted days.</p>
+        </div>
+        <img src="{{ url_for('static', filename='svg/skyline.svg') }}"
+             alt="Illustrated Indian riverfront city skyline">
+    </div>
+
+    <div class="auth-panel">
+        <span class="section-kicker">Your household notebook</span>
+        <h2>Good to have you back.</h2>
+        <p class="muted">Sign in to see your saved air-quality plans.</p>
+
+        <form method="POST" action="{{ url_for('auth.login') }}" class="form-stack">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="email">{{ t('email') }}</label>
+            <input id="email" name="email" type="email"
+                   autocomplete="username" required maxlength="254">
+
+            <label for="password">{{ t('password') }}</label>
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" required>
+
+            <button class="button button-primary button-wide" type="submit">
+                {{ t('login') }}
+            </button>
+        </form>
+
+        <p class="auth-bottom">
+            Don't have an account?
+            <a href="{{ url_for('auth.register') }}">{{ t('register') }}</a>
+        </p>
+
+        <p class="auth-bottom">
+            <a href="{{ url_for('auth.admin_login') }}">Administrator access</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

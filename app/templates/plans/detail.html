@@ -1,0 +1,138 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ plan.city }} · {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+{% set band = (plan.aqi_band or 'unknown')|lower|replace(' ', '-') %}
+
+{% if urgent_alert %}
+    <section class="urgent-banner" role="alert" aria-live="assertive">
+        <div class="urgent-symbol" aria-hidden="true">!</div>
+        <div>
+            <h2>{{ t('urgent_title') }}</h2>
+            <p>{{ t('urgent_message') }}</p>
+            <a href="tel:112" class="urgent-call">Call 112</a>
+        </div>
+    </section>
+{% endif %}
+
+<section class="plan-heading">
+    <div>
+        <span class="section-kicker">A note on the air today</span>
+        <h1>{{ plan.city }}</h1>
+        <p class="muted">
+            {{ plan.created_at.strftime('%d %B %Y') }}
+        </p>
+    </div>
+
+    <div class="plan-aqi band-{{ band }}">
+        <span>{{ t('aqi') }}</span>
+        <strong>
+            {{ plan.aqi_value if plan.aqi_value is not none else '—' }}
+        </strong>
+        <span>{{ plan.aqi_band or t('unavailable') }}</span>
+    </div>
+</section>
+
+{% if plan.data_source != 'waqi' %}
+    <div class="data-notice" role="status">
+        <span aria-hidden="true">i</span>
+        {% if plan.data_source == 'manual' %}
+            Live AQI was unavailable. This plan uses your manually entered reading.
+        {% else %}
+            {{ t('live_unavailable') }}
+        {% endif %}
+    </div>
+{% endif %}
+
+<section class="plan-summary">
+    <span class="section-kicker">{{ t('summary') }}</span>
+    <p>{{ plan.summary }}</p>
+</section>
+
+{% set groups = [
+    ('routine', 'daily_routine', t('daily_routine')),
+    ('indoor', 'indoor_hacks', t('indoor_hacks')),
+    ('sustainable', 'sustainable_alternatives', t('sustainable'))
+] %}
+
+{% for category, section_key, heading in groups %}
+    {% set items = plan.actions|selectattr('category', 'equalto', category)|list %}
+
+    {% if items %}
+        <section class="action-section">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-kicker">
+                        {% if loop.index == 1 %}01{% elif loop.index == 2 %}02{% else %}03{% endif %}
+                        / Field notes
+                    </span>
+                    <h2>{{ heading }}</h2>
+                </div>
+            </div>
+
+            <div class="action-list">
+                {% for item in items %}
+                    <article class="action-row {% if item.completed %}is-completed{% endif %}">
+                        <div class="action-main">
+                            <form method="POST"
+                                  action="{{ url_for('plans.toggle_action', plan_id=plan.id) }}"
+                                  class="action-form">
+                                <input type="hidden" name="csrf_token"
+                                       value="{{ csrf_token() }}">
+                                <input type="hidden" name="action_id"
+                                       value="{{ item.id }}">
+
+                                <button type="submit"
+                                        class="paper-checkbox"
+                                        aria-label="{% if item.completed %}Mark incomplete{% else %}Mark completed{% endif %}"
+                                        aria-pressed="{{ 'true' if item.completed else 'false' }}">
+                                    {% if item.completed %}
+                                        <span aria-hidden="true">✓</span>
+                                    {% endif %}
+                                </button>
+                            </form>
+
+                            <div class="action-copy">
+                                <p class="action-text">{{ item.action }}</p>
+                                <div class="action-meta">
+                                    <span class="effort-tag">
+                                        {{ t(item.effort) }}
+                                    </span>
+                                    {% if item.completed %}
+                                        <span class="completed-label">
+                                            {{ t('completed') }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="margin-note">
+                            <span>{{ t('why_matters') }}</span>
+                            <p>{{ item.why_it_matters }}</p>
+                        </aside>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+{% endfor %}
+
+<section class="health-note">
+    <span class="section-kicker">{{ t('health_note') }}</span>
+    <p>{{ plan.health_note }}</p>
+    <small>{{ t('disclaimer') }}</small>
+</section>
+
+<div class="plan-bottom">
+    <a href="{{ url_for('plans.list_plans') }}" class="text-link">
+        ← {{ t('plans') }}
+    </a>
+    <a href="{{ url_for('main.onboarding') }}"
+       class="button button-secondary">
+        Create another plan
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="{{ 'hi' if lang == 'hi' else 'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+
+    <title>{% block title %}{{ t('app_name') }}{% endblock %}</title>
+
+    <meta name="description" content="Practical air-quality guidance for Indian families.">
+    <meta name="theme-color" content="#E6E9E8">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;500;600;700&family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+
+<body class="app-body" data-theme="light">
+    <a class="skip-link" href="#main-content">
+        Skip to content
+    </a>
+
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('index') }}" aria-label="{{ t('app_name') }}">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38">
+                    <path d="M5 30 Q11 26 17 30 T29 30 T38 30"
+                          fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M8 25 L8 15 L14 10 L20 15 L20 25"
+                          fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M23 25 L23 11 L29 6 L35 11 L35 25"
+                          fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="20" cy="5" r="2" fill="#B5472B"/>
+                </svg>
+            </span>
+            <span class="brand-copy">
+                <strong>{{ t('app_name') }}</strong>
+                <small>Notes from the air outside</small>
+            </span>
+        </a>
+
+        <nav class="header-nav" aria-label="Main navigation">
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('main.dashboard') }}">{{ t('home') }}</a>
+                <a href="{{ url_for('plans.list_plans') }}">{{ t('plans') }}</a>
+                <a href="{{ url_for('main.onboarding') }}">{{ t('onboarding') }}</a>
+            {% elif session.get('admin_id') %}
+                <a href="{{ url_for('admin.dashboard') }}">{{ t('admin') }}</a>
+            {% endif %}
+        </nav>
+
+        <div class="header-tools">
+            <div class="language-switch" aria-label="Language">
+                <a href="{{ url_for('lang.switch_language', language='en') }}"
+                   lang="en"
+                   {% if lang == 'en' %}aria-current="true"{% endif %}>EN</a>
+                <span aria-hidden="true">/</span>
+                <a href="{{ url_for('lang.switch_language', language='hi') }}"
+                   lang="hi"
+                   {% if lang == 'hi' %}aria-current="true"{% endif %}>हिन्दी</a>
+            </div>
+
+            <button class="icon-button" id="theme-toggle"
+                    type="button" aria-label="Switch to dark mode"
+                    title="Change appearance">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2 M12 20v2 M4.93 4.93l1.42 1.42 M17.65 17.65l1.42 1.42 M2 12h2 M20 12h2 M4.93 19.07l1.42-1.42 M17.65 6.35l1.42-1.42"/>
+                </svg>
+            </button>
+
+            {% if session.get('user_id') %}
+                <form method="POST" action="{{ url_for('auth.logout') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="text-button" type="submit">{{ t('logout') }}</button>
+                </form>
+            {% elif session.get('admin_id') %}
+                <form method="POST" action="{{ url_for('auth.admin_logout') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="text-button" type="submit">{{ t('logout') }}</button>
+                </form>
+            {% endif %}
+        </div>
+    </header>
+
+    <main id="main-content" class="main-shell">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack" role="status" aria-live="polite">
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">
+                            <span>{{ message }}</span>
+                            <button type="button" class="flash-dismiss"
+                                    aria-label="Dismiss message">×</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>{{ t('disclaimer') }}</p>
+            <a href="{{ url_for('main.privacy') }}">{{ t('privacy') }}</a>
+            <span>Made with care for cleaner air.</span>
+        </div>
+    </footer>
+</body>
+</html>

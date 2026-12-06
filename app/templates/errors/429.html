@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+
+{% block title %}Slow down · {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <span class="error-number">429</span>
+    <h1>A little breathing room.</h1>
+    <p>{{ t('rate_limited') }}</p>
+    <p class="muted">Your account has not been deleted or changed.</p>
+    <a href="{{ url_for('index') }}" class="button button-secondary">
+        Return to the notebook
+    </a>
+</section>
+{% endblock %}

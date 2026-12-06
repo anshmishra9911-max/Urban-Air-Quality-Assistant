@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ t('onboarding') }} · {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <span class="section-kicker">A few details, a more useful plan</span>
+    <h1>{{ t('onboarding') }}</h1>
+    <p class="intro-copy">
+        Every home is different. Tell us a little about yours so we can suggest
+        steps that are realistic for your family.
+    </p>
+</section>
+
+<form method="POST" action="{{ url_for('main.onboarding') }}"
+      class="onboarding-form">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <section class="notebook-section">
+        <span class="section-number">01</span>
+        <div class="section-content">
+            <h2>Your neighbourhood</h2>
+            <p class="muted">Where should we check the air?</p>
+
+            <label for="city">{{ t('city') }}</label>
+            <select id="city" name="city" required>
+                {% for city in ['Prayagraj', 'Delhi', 'Lucknow', 'Mumbai'] %}
+                    <option value="{{ city }}"
+                        {% if city == default_city %}selected{% endif %}>
+                        {{ city }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="manual_aqi">{{ t('manual_aqi') }}</label>
+            <input id="manual_aqi" name="manual_aqi"
+                   type="number" min="0" max="999" step="1"
+                   inputmode="numeric"
+                   placeholder="For example, 185">
+            <small class="field-hint">
+                Used only if live air-quality data is unavailable.
+            </small>
+        </div>
+    </section>
+
+    <section class="notebook-section">
+        <span class="section-number">02</span>
+        <div class="section-content">
+            <h2>Who lives here?</h2>
+            <p class="muted">This helps us identify household exposure needs.</p>
+
+            <div class="check-group">
+                <label class="check-row">
+                    <input type="checkbox" name="children">
+                    <span>{{ t('children') }}</span>
+                </label>
+
+                <label class="check-row">
+                    <input type="checkbox" name="elderly">
+                    <span>{{ t('elderly') }}</span>
+                </label>
+
+                <label class="check-row">
+                    <input type="checkbox" name="respiratory_sensitivity">
+                    <span>{{ t('respiratory') }}</span>
+                </label>
+
+                <label class="check-row">
+                    <input type="checkbox" name="has_purifier">
+                    <span>{{ t('purifier') }}</span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <section class="notebook-section">
+        <span class="section-number">03</span>
+        <div class="section-content">
+            <h2>Everyday life</h2>
+            <p class="muted">A few practical details help us tailor the advice.</p>
+
+            <label for="commute">{{ t('commute') }}</label>
+            <select id="commute" name="commute">
+                <option value="mixed">A mix of transport</option>
+                <option value="walking">Walking</option>
+                <option value="cycling">Cycling</option>
+                <option value="public_transport">Bus or train</option>
+                <option value="two_wheeler">Two-wheeler</option>
+                <option value="car">Car</option>
+            </select>
+
+            <label for="cooking_fuel">{{ t('cooking') }}</label>
+            <select id="cooking_fuel" name="cooking_fuel">
+                <option value="lpg">LPG</option>
+                <option value="electric">Electric stove</option>
+                <option value="induction">Induction</option>
+                <option value="wood">Wood</option>
+                <option value="coal">Coal</option>
+                <option value="dung">Dung cakes</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="heating">{{ t('heating') }}</label>
+            <select id="heating" name="heating">
+                <option value="none">No heating</option>
+                <option value="electric">Electric heater</option>
+                <option value="gas">Gas heater</option>
+                <option value="wood">Wood fire</option>
+                <option value="coal">Coal</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="home_type">{{ t('home_type') }}</label>
+            <select id="home_type" name="home_type">
+                <option value="apartment">Apartment</option>
+                <option value="independent_house">Independent house</option>
+                <option value="shared">Shared accommodation</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+    </section>
+
+    <section class="notebook-section">
+        <span class="section-number">04</span>
+        <div class="section-content">
+            <h2>Anything else?</h2>
+            <p class="muted">
+                Optional. Mention practical concerns, not personal identifying details.
+            </p>
+
+            <label for="free_note">{{ t('free_note') }}</label>
+            <textarea id="free_note" name="free_note"
+                      rows="4" maxlength="500"
+                      placeholder="For example, our kitchen has limited ventilation."></textarea>
+
+            <small class="field-hint">
+                Maximum 500 characters. Please do not include names, email addresses,
+                street addresses or account information.
+            </small>
+        </div>
+    </section>
+
+    <section class="consent-note">
+        <span aria-hidden="true">✳</span>
+        <div>
+            <strong>Your information matters.</strong>
+            <p>{{ t('consent') }}</p>
+            <p>{{ t('disclaimer') }}</p>
+            <a href="{{ url_for('main.privacy') }}">Read our privacy policy</a>
+        </div>
+    </section>
+
+    <div class="form-submit-row">
+        <button class="button button-primary" type="submit">
+            {{ t('generate_plan') }}
+            <span aria-hidden="true">→</span>
+        </button>
+    </div>
+</form>
+{% endblock %}

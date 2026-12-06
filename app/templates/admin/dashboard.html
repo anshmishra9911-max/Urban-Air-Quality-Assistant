@@ -1,0 +1,120 @@
+
+{% extends "base.html" %}
+
+{% block title %}Administration · {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <span class="section-kicker">Restricted workspace</span>
+    <h1>Administration</h1>
+    <p class="intro-copy">
+        Service health and aggregate usage. Personal household information
+        is intentionally excluded.
+    </p>
+</section>
+
+<section class="admin-stats">
+    <article class="stat-paper">
+        <span>{{ t('users') }}</span>
+        <strong>{{ total_users }}</strong>
+    </article>
+
+    <article class="stat-paper">
+        <span>{{ t('total_plans') }}</span>
+        <strong>{{ total_plans }}</strong>
+    </article>
+
+    <article class="stat-paper">
+        <span>{{ t('fallback_rate') }}</span>
+        <strong>{{ fallback_rate }}%</strong>
+    </article>
+</section>
+
+<section class="admin-section">
+    <h2>{{ t('aqi_distribution') }}</h2>
+    {% if aqi_distribution %}
+        <div class="admin-data-list">
+            {% for band, count in aqi_distribution %}
+                <div class="admin-data-row">
+                    <span>{{ band }}</span>
+                    <strong>{{ count }}</strong>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">No AQI records available yet.</p>
+    {% endif %}
+</section>
+
+<section class="admin-section">
+    <h2>{{ t('plans_per_day') }}</h2>
+    {% if plans_per_day %}
+        <div class="admin-data-list">
+            {% for day, count in plans_per_day %}
+                <div class="admin-data-row">
+                    <span>{{ day }}</span>
+                    <strong>{{ count }}</strong>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">No plan activity in this period.</p>
+    {% endif %}
+</section>
+
+<section class="admin-section">
+    <h2>{{ t('users') }}</h2>
+    <div class="table-scroll">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Account</th>
+                    <th>Created</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user_id, email, is_active, created_at in users %}
+                    <tr>
+                        <td>{{ email }}</td>
+                        <td>{{ created_at.strftime('%d %b %Y') }}</td>
+                        <td>
+                            <span class="status-tag {% if is_active %}status-active{% else %}status-disabled{% endif %}">
+                                {{ 'Active' if is_active else 'Disabled' }}
+                            </span>
+                        </td>
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('admin.toggle_user', user_id=user_id) }}">
+                                <input type="hidden" name="csrf_token"
+                                       value="{{ csrf_token() }}">
+                                <button type="submit" class="text-button">
+                                    {{ t('disable') if is_active else t('enable') }}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="admin-section">
+    <h2>{{ t('audit_log') }}</h2>
+
+    {% if audit_logs %}
+        <div class="admin-data-list">
+            {% for entry in audit_logs %}
+                <div class="admin-data-row audit-row">
+                    <span>{{ entry.event }}</span>
+                    <small>{{ entry.created_at.strftime('%d %b %Y, %H:%M') }}</small>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">No audit events recorded.</p>
+    {% endif %}
+</section>
+{% endblock %}

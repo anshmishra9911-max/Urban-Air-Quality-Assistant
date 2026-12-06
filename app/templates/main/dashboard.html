@@ -1,0 +1,237 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ t('dashboard') }} | Urban Air Quality Assistant{% endblock %}
+
+{% block content %}
+
+<main class="page-shell dashboard-page">
+
+    <!-- Dashboard Hero -->
+    <section class="dashboard-hero">
+
+        <div class="hero-copy">
+            <p class="eyebrow">YOUR DAILY AIR QUALITY JOURNAL</p>
+
+            <h1>{{ t('dashboard') }}</h1>
+
+            <p class="hero-description">
+                Understand the air around you and make thoughtful
+                choices to keep your family safer every day.
+            </p>
+
+            <a href="{{ url_for('main.onboarding') }}"
+               class="button button-primary">
+                Create a new air-quality plan
+            </a>
+        </div>
+
+        <!-- AQI-Based City Skyline -->
+        <div class="skyline-panel band-{{ (latest_plan.aqi_band or 'unknown')|lower|replace(' ', '-') if latest_plan else 'unknown' }}">
+
+            <div class="skyline-caption">
+                <span>{{ latest_plan.city if latest_plan else 'Prayagraj' }}</span>
+                <span>Field notes · Air &amp; everyday life</span>
+            </div>
+
+            <img
+                src="{{ url_for('static', filename='svg/skyline.svg') }}"
+                alt="Hand-drawn riverfront city skyline"
+                class="city-skyline"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- Latest Air Quality Plan -->
+    {% if latest_plan %}
+
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR LATEST READING</p>
+                <h2>Today's air-quality report</h2>
+            </div>
+
+            <a href="{{ url_for('plans.list_plans') }}"
+               class="text-link">
+                View all plans →
+            </a>
+        </div>
+
+
+        <!-- AQI Summary Card -->
+        <article class="aqi-card">
+
+            <div class="aqi-card-top">
+
+                <div>
+                    <span class="muted-label">LOCATION</span>
+                    <h3>{{ latest_plan.city }}</h3>
+                </div>
+
+                <span class="aqi-band band-label-{{ (latest_plan.aqi_band or 'unknown')|lower|replace(' ', '-') }}">
+                    {{ latest_plan.aqi_band or 'Unavailable' }}
+                </span>
+
+            </div>
+
+
+            <div class="aqi-reading">
+
+                <div class="aqi-number">
+                    {% if latest_plan.aqi_value is not none %}
+                        {{ latest_plan.aqi_value }}
+                    {% else %}
+                        --
+                    {% endif %}
+                </div>
+
+                <div class="aqi-reading-description">
+                    <strong>Air Quality Index</strong>
+
+                    <p>
+                        {% if latest_plan.aqi_value is not none %}
+                            Your latest recorded AQI reading.
+                        {% else %}
+                            No current AQI reading is available.
+                        {% endif %}
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="aqi-source">
+
+                {% if latest_plan.data_source == 'waqi' %}
+                    <span class="source-indicator source-live"></span>
+                    Live data from WAQI
+                {% elif latest_plan.data_source == 'manual' %}
+                    <span class="source-indicator source-manual"></span>
+                    Manually entered AQI reading
+                {% else %}
+                    <span class="source-indicator source-unavailable"></span>
+                    Live AQI data unavailable
+                {% endif %}
+
+                {% if latest_plan.used_fallback %}
+                    <span class="fallback-note">
+                        Rule-based guidance used
+                    </span>
+                {% endif %}
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- Personalized Recommendations -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR FAMILY'S PLAN</p>
+                <h2>A little care, every day</h2>
+            </div>
+        </div>
+
+        <article class="notebook-card">
+
+            <div class="notebook-card-heading">
+                <span class="notebook-label">YOUR AIR-QUALITY NOTES</span>
+                <span class="notebook-date">
+                    {{ latest_plan.created_at.strftime('%d %b %Y') if latest_plan.created_at else '' }}
+                </span>
+            </div>
+
+            <p class="plan-summary">
+                {{ latest_plan.summary }}
+            </p>
+
+            <div class="notebook-card-footer">
+
+                <a href="{{ url_for('plans.detail', plan_id=latest_plan.id) }}"
+                   class="button button-primary">
+                    View complete plan
+                </a>
+
+                <a href="{{ url_for('plans.list_plans') }}"
+                   class="text-link">
+                    Browse saved plans →
+                </a>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    {% else %}
+
+    <!-- Empty Dashboard State -->
+    <section class="dashboard-section empty-dashboard">
+
+        <div class="empty-state-card">
+
+            <div class="empty-state-art">
+                <span class="empty-state-mark">AIR</span>
+            </div>
+
+            <p class="eyebrow">A FRESH START</p>
+
+            <h2>Your first air-quality plan starts here.</h2>
+
+            <p>
+                Tell us a little about your household and daily
+                routine. We'll help you create practical steps
+                for living more comfortably with the air around you.
+            </p>
+
+            <a href="{{ url_for('main.onboarding') }}"
+               class="button button-primary">
+                Create your first plan
+            </a>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- Helpful Information -->
+    <section class="dashboard-section dashboard-reminder">
+
+        <div class="reminder-content">
+            <p class="eyebrow">A GENTLE REMINDER</p>
+
+            <h2>Small steps make a difference.</h2>
+
+            <p>
+                Check local air-quality information, reduce
+                unnecessary exposure during polluted periods,
+                and take extra care of children and older adults.
+            </p>
+        </div>
+
+        <div class="reminder-side-note">
+            <span>01</span>
+            <p>
+                Better awareness.
+                Thoughtful routines.
+                Healthier choices.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

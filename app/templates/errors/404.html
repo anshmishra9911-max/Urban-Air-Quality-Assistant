@@ -1,0 +1,15 @@
+
+{% extends "base.html" %}
+
+{% block title %}404 · {{ t('app_name') }}{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <span class="error-number">404</span>
+    <h1>{{ t('not_found') }}</h1>
+    <p>The page may have moved, or the link may no longer be available.</p>
+    <a href="{{ url_for('index') }}" class="button button-primary">
+        {{ t('home') }}
+    </a>
+</section>
+{% endblock %}
